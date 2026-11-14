@@ -6,6 +6,12 @@ import { usePathname } from "next/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/locale";
 
+const PORTUGUESE_ONLY_ROUTES = new Set([
+  "/privacidade",
+  "/exclusao-de-dados",
+  "/termos",
+]);
+
 function counterpartPath(pathname: string, lang: Locale): string {
   if (lang === "pt") {
     if (pathname === "/") return "/en";
@@ -18,6 +24,9 @@ function counterpartPath(pathname: string, lang: Locale): string {
 export function LocaleToggle({ lang = "pt" }: { lang?: Locale }) {
   const dict = getDictionary(lang);
   const pathname = usePathname();
+  if (pathname && PORTUGUESE_ONLY_ROUTES.has(pathname)) {
+    return null;
+  }
   const target = counterpartPath(pathname ?? (lang === "en" ? "/en" : "/"), lang);
 
   return (

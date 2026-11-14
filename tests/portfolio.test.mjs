@@ -635,3 +635,64 @@ test("a preferência para ocultar o HUD da Netlify é aplicada no carregamento d
   assert.match(html, /id="hide-netlify-hud"/);
   assert.match(html, /localStorage\.setItem\('nl-hud:public:v1', 'hidden'\)/);
 });
+
+test("as páginas institucionais existem de forma independente sem aparecer na navegação ou listagem do portfólio", async () => {
+  const legalRoutes = ["/privacidade", "/exclusao-de-dados", "/termos"];
+
+  for (const route of ["/", "/en", "/curriculo"]) {
+    const html = markup(await getPage(route));
+    for (const legalRoute of legalRoutes) {
+      assert.ok(!html.includes(`href="${legalRoute}"`), `Rota institucional não deve aparecer em ${route}: ${legalRoute}`);
+    }
+  }
+
+  for (const legalRoute of legalRoutes) {
+    const html = markup(await getPage(legalRoute));
+    assert.equal([...html.matchAll(/<main\b/g)].length, 1, `Landmark main ausente em ${legalRoute}`);
+    assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `Título h1 ausente em ${legalRoute}`);
+    assert.ok(html.includes("EMFSYSTEM"), `Identificação EMFSYSTEM ausente em ${legalRoute}`);
+    assert.ok(html.includes("Última atualização:"), `Data de atualização ausente em ${legalRoute}`);
+    assert.ok(html.includes("mailto:emfeloan@gmail.com"), `Contato ausente em ${legalRoute}`);
+    assert.ok(!html.includes('aria-label="Ver versão em inglês"'), `LocaleToggle não deve apontar para /en inexistente em ${legalRoute}`);
+
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
+    assert.ok(canonical, `Canonical ausente em ${legalRoute}`);
+    assert.equal(new URL(canonical[1]).pathname, legalRoute);
+
+    for (const peer of legalRoutes) {
+      assert.ok(html.includes(`href="${peer}"`), `Link cruzado ausente em ${legalRoute} -> ${peer}`);
+    }
+  }
+
+  const privacidade = markup(await getPage("/privacidade"));
+  for (const section of [
+    "1. Introdução",
+    "6. Bases legais",
+    "7. Inteligência artificial",
+    "8. Integrações externas",
+    "13. Exclusão de dados",
+    "15. Contato",
+  ]) {
+    assert.ok(privacidade.includes(section), `Seção ausente em /privacidade: ${section}`);
+  }
+
+  const exclusao = markup(await getPage("/exclusao-de-dados"));
+  for (const section of [
+    "1. Quem pode solicitar a exclusão",
+    "4. Verificação de identidade",
+    "8. Backups e cópias de segurança",
+    "9. Prazo de atendimento",
+  ]) {
+    assert.ok(exclusao.includes(section), `Seção ausente em /exclusao-de-dados: ${section}`);
+  }
+
+  const termos = markup(await getPage("/termos"));
+  for (const section of [
+    "7. Uso de inteligência artificial",
+    "8. Conferência de informações financeiras",
+    "14. Legislação aplicável",
+  ]) {
+    assert.ok(termos.includes(section), `Seção ausente em /termos: ${section}`);
+  }
+  assert.ok(termos.includes("não executam movimentações bancárias"));
+});
