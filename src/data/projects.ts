@@ -482,8 +482,8 @@ export const PROJECTS: readonly Project[] = [
     categoryEn: "Fintech & Financial Data",
     featured: true,
     featuredOrder: 2,
-    status: "Demonstração online · acesso por código de teste",
-    statusEn: "Live demo · access with test code",
+    status: "Demonstração online · acesso de teste por e-mail e senha",
+    statusEn: "Live demo · test access with email and password",
     shortDescription:
       "Plataforma de investimentos que reúne carteira, renda e análise de empresas, com API própria para integrar e normalizar fontes de dados financeiros.",
     shortDescriptionEn:
@@ -518,9 +518,9 @@ export const PROJECTS: readonly Project[] = [
         title: "Visão financeira consolidada",
         titleEn: "Consolidated financial view",
         description:
-          "Áreas para carteira, patrimônio, renda, dividendos, agenda, extrato e imposto de renda.",
+          "Áreas para carteira, patrimônio (alocação por classe de ativos ou categorias próprias, com agenda e gráfico de proventos), renda, dividendos, agenda, extrato e imposto de renda.",
         descriptionEn:
-          "Sections for portfolio, net worth, income, dividends, calendar, statements, and income tax.",
+          "Sections for portfolio, net worth (allocation by asset class or custom categories, with an income calendar and chart), income, dividends, calendar, statements, and income tax.",
       },
       {
         title: "Análise de empresas",
@@ -564,8 +564,8 @@ export const PROJECTS: readonly Project[] = [
     projectUrlLabelEn: "View live app",
     sourceNote: "Código-fonte privado. Projeto autoral.",
     sourceNoteEn: "Private source code. Authored project.",
-    accessNote: "Para acessar a demonstração, abra a aplicação e informe o código de teste 11111111.",
-    accessNoteEn: "To access the demo, open the app and enter test code 11111111.",
+    accessNote: "Para acessar a demonstração, abra a aplicação e entre com o usuário de teste teste@email.com e a senha 11111111.",
+    accessNoteEn: "To access the demo, open the app and sign in with test user teste@email.com and password 11111111.",
     brief: [
       {
         label: "Problema",
@@ -597,9 +597,9 @@ export const PROJECTS: readonly Project[] = [
     contextEn:
       "Portfolio, income, company, and financial analysis information comes from distinct sources. The product brings these areas together in one application and concentrates external-provider integration in a proprietary API.",
     solution:
-      "O frontend em React e TypeScript consome uma API REST Laravel por meio de Axios e usa TanStack React Query para estado remoto e cache. A API concentra o gate de acesso, a normalização e a orquestração das integrações externas, protegendo o frontend das particularidades de cada provedor. Para fluxos autenticados que dependem de interfaces externas, automações com Node.js, Chromium e Puppeteer são executadas no backend para manter atualizadas as credenciais necessárias às integrações. As atualizações são aplicadas ao runtime da API, sem expor os valores completos ao frontend; os processos têm timeouts e as falhas retornam mensagens da API, não a saída completa dos processos.\n\nA aplicação reúne acompanhamento de carteira, patrimônio e renda, consulta de empresas, dividendos, agenda, extrato, imposto de renda e ferramentas de análise. O framework baseado em metodologias de Damodaran classifica empresas, avalia completude e apresenta métricas e riscos; não calcula um valor numérico completo por DCF.",
+      "O frontend em React e TypeScript consome uma API REST Laravel por meio de Axios e usa TanStack React Query para estado remoto e cache. A API concentra a autenticação por e-mail e senha (perfis admin e restrito), a normalização e a orquestração das integrações externas, protegendo o frontend das particularidades de cada provedor. Para fluxos autenticados que dependem de interfaces externas, automações com Node.js, Chromium e Puppeteer são executadas no backend para manter atualizadas as credenciais necessárias às integrações. As atualizações são aplicadas ao runtime da API, sem expor os valores completos ao frontend; os processos têm timeouts e as falhas retornam mensagens da API, não a saída completa dos processos.\n\nA aplicação reúne acompanhamento de carteira, patrimônio e renda, consulta de empresas, dividendos, agenda, extrato, imposto de renda e ferramentas de análise. O framework baseado em metodologias de Damodaran classifica empresas, avalia completude e apresenta métricas e riscos; não calcula um valor numérico completo por DCF.",
     solutionEn:
-      "The React + TypeScript frontend consumes a Laravel REST API through Axios and uses TanStack React Query for remote state and caching. The API concentrates the access gate, normalization, and orchestration of external integrations, shielding the frontend from each provider's particularities. For authenticated flows that depend on external interfaces, Node.js + Chromium + Puppeteer automations run on the backend to keep integration credentials fresh. Updates are applied to the API runtime without exposing full values to the frontend; processes have timeouts, and failures return API messages rather than full process output.\n\nThe application brings together portfolio, net worth, and income tracking, company research, dividends, calendar, statements, income tax, and analysis tools. The Damodaran-methodology-based framework classifies companies, assesses completeness, and presents metrics and risks; it does not compute a full numeric DCF value.",
+      "The React + TypeScript frontend consumes a Laravel REST API through Axios and uses TanStack React Query for remote state and caching. The API concentrates authentication (email and password, with admin and restricted profiles), normalization, and orchestration of external integrations, shielding the frontend from each provider's particularities. For authenticated flows that depend on external interfaces, Node.js + Chromium + Puppeteer automations run on the backend to keep integration credentials fresh. Updates are applied to the API runtime without exposing full values to the frontend; processes have timeouts, and failures return API messages rather than full process output.\n\nThe application brings together portfolio, net worth, and income tracking, company research, dividends, calendar, statements, income tax, and analysis tools. The Damodaran-methodology-based framework classifies companies, assesses completeness, and presents metrics and risks; it does not compute a full numeric DCF value.",
     technicalChallenges: [
       "Integrar fontes financeiras externas e normalizar os dados para consumo por áreas distintas da aplicação.",
       "Tratar indisponibilidade, cache e alterações nos contratos das integrações sem acoplar o frontend às respostas dos provedores.",
@@ -618,7 +618,7 @@ export const PROJECTS: readonly Project[] = [
       "API Laravel como camada de orquestração e normalização de múltiplas fontes financeiras.",
       "Automação de fluxos autenticados com Chromium/Puppeteer para manutenção controlada das credenciais utilizadas pelas integrações.",
       "Segurança aplicada em integrações autenticadas, com gerenciamento de credenciais e proteção de segredos.",
-      "Gate de acesso com Bearer tokens temporários, rate limiting e revogação de sessão.",
+      "Autenticação por e-mail e senha com perfis admin e restrito, sessão de 30 dias, rate limiting no login e revogação de sessão.",
       "Sessões isoladas para demonstração, separando dados e configurações do ambiente principal.",
       "Monitoramento de disponibilidade e alterações de contrato/schema nas integrações externas.",
       "Ferramentas de valuation com Graham e Bazin, além de framework de classificação e análise de completude baseado em metodologias de Damodaran.",
@@ -628,7 +628,7 @@ export const PROJECTS: readonly Project[] = [
       "Laravel API as the orchestration and normalization layer for multiple financial sources.",
       "Authenticated-flow automation with Chromium/Puppeteer for controlled upkeep of integration credentials.",
       "Applied security in authenticated integrations, with credential management and secret protection.",
-      "Access gate with temporary Bearer tokens, rate limiting, and session revocation.",
+      "Email-and-password authentication with admin and restricted profiles, 30-day sessions, login rate limiting, and session revocation.",
       "Isolated demo sessions, separating data and configuration from the main environment.",
       "Uptime and contract/schema-change monitoring on external integrations.",
       "Valuation tools with Graham and Bazin, plus a Damodaran-methodology-based classification and completeness-analysis framework.",
@@ -651,13 +651,13 @@ export const PROJECTS: readonly Project[] = [
         title: "Acesso controlado com sessões isoladas de demonstração",
         titleEn: "Controlled access with isolated demo sessions",
         benefit:
-          "Tokens temporários, revogação e isolamento permitem controlar o acesso e separar os dados e as configurações da demonstração.",
+          "Login por e-mail/senha com perfis admin e restrito, sessão de 30 dias e revogação permitem controlar o acesso e separar a demonstração do ambiente principal.",
         benefitEn:
-          "Temporary tokens, revocation, and isolation control access and separate demo data and configuration.",
+          "Email/password login with admin and restricted profiles, 30-day sessions, and revocation control access and separate the demo from the main environment.",
         cost:
-          "O gate de acesso não substitui um sistema tradicional de identidade e exige cuidado com o ciclo de vida das sessões.",
+          "Sessões longas exigem cuidado com o ciclo de vida das contas restritas; cada deploy revoga as sessões ativas.",
         costEn:
-          "The access gate does not replace a traditional identity system and requires care with session lifecycles.",
+          "Long-lived sessions require care with restricted-account lifecycle; every deploy revokes active sessions.",
       },
       {
         title: "Framework Damodaran orientado à completude",

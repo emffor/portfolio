@@ -139,7 +139,7 @@ test("os cards informam como acessar as demonstrações sem abrir o case", async
   const html = markup(await getPage("/"));
   for (const [slug, instruction] of [
     ["rastro-florestal", "Como acessar a demonstração"],
-    ["investidor", "Para acessar a demonstração, abra a aplicação e informe o código de teste"],
+    ["investidor", "Para acessar a demonstração, abra a aplicação e entre com o usuário de teste teste@email.com"],
   ]) {
     const start = html.indexOf(`<article aria-labelledby="project-${slug}"`);
     assert.ok(start >= 0);
@@ -272,11 +272,11 @@ test("os dados estruturados identificam o autor e a hierarquia de cada case", as
   }
 });
 
-test("o Investidor informa o código público de teste sem exigir solicitação de acesso", async () => {
+test("o Investidor informa o login público de teste sem exigir solicitação de acesso", async () => {
   const html = markup(await getPage("/projetos/investidor"));
-  const accessNote = html.indexOf("Para acessar a demonstração, abra a aplicação e informe o código de teste 11111111.");
+  const accessNote = html.indexOf("Para acessar a demonstração, abra a aplicação e entre com o usuário de teste teste@email.com e a senha 11111111.");
   assert.ok(accessNote >= 0 && accessNote < html.indexOf('id="contexto"'));
-  assert.ok(html.includes("Demonstração online · acesso por código de teste"));
+  assert.ok(html.includes("Demonstração online · acesso de teste por e-mail e senha"));
   assert.ok(html.includes('href="https://investidor.emfsystems.com.br"'));
   assert.doesNotMatch(html, /Solicitar demonstração|href="mailto:[^"]+\?subject=Demonstra/);
 });
@@ -457,7 +457,7 @@ test("a versão em inglês usa o idioma, o chrome e os canônicos próprios", as
   assert.doesNotMatch(experienceEn, /Consolidação de 11 microsserviços/);
 
   const investidorEn = markup(await getPage("/en/projetos/investidor"));
-  assert.ok(investidorEn.includes("To access the demo, open the app and enter test code 11111111."));
+  assert.ok(investidorEn.includes("To access the demo, open the app and sign in with test user teste@email.com and password 11111111."));
   assert.ok(investidorEn.includes("Private source code. Authored project."));
 
   const vidoraEn = markup(await getPage("/en/projetos/vidora"));

@@ -110,7 +110,8 @@ Interações de teclado, tema, carrossel e galeria também devem ser verificadas
   `/projetos/[slug]/opengraph-image` e `/en/projetos/[slug]/opengraph-image`.
 - Competências possuem links para exemplos nos cases e na experiência profissional.
 - As orientações de demonstração (`demoAccess` e `accessNote`) aparecem tanto no
-  card quanto no case. No Investidor, elas informam o código público de teste.
+  card quanto no case. No Investidor, elas informam o login público de teste
+  (e-mail e senha do usuário restrito).
 - O currículo está nos menus desktop e mobile. O contato oferece envio e cópia de
   e-mail, com confirmação acessível e orientação caso a cópia não seja permitida.
 
